@@ -91,21 +91,20 @@ let api = {
                     }
                         break;
                     case 'PM25':
-                        const valRounded = val.toFixed(1);
-                        if (valRounded <= 12) {
-                            index = calculate_aqi_us(50, 0, 12, 0, valRounded)
-                        } else if (valRounded <= 35.4) {
-                            index = calculate_aqi_us(100, 51, 35.4, 12.1, valRounded)
-                        } else if (valRounded <= 55.4) {
-                            index = calculate_aqi_us(150, 101, 55.4, 35.5, valRounded)
-                        } else if (valRounded <= 150.4) {
-                            index = calculate_aqi_us(200, 151, 150.4, 55.5, valRounded)
-                        } else if (valRounded <= 250.4) {
-                            index = calculate_aqi_us(300, 201, 250.4, 150.5, valRounded)
-                        } else if (valRounded <= 350.4) {
-                            index = calculate_aqi_us(400, 301, 350.4, 250.5, valRounded)
-                        } else if (valRounded <= 500.4) {
-                            index = calculate_aqi_us(500, 401, 500.4, 350.5, valRounded)
+                        // EPA breakpoints in force since May 2024 (EPA-403/B-26-003, Table 6), concentration truncated to 0.1
+                        const valTruncated = Math.floor(val * 10 + 1e-6) / 10;
+                        if (valTruncated <= 9) {
+                            index = calculate_aqi_us(50, 0, 9, 0, valTruncated)
+                        } else if (valTruncated <= 35.4) {
+                            index = calculate_aqi_us(100, 51, 35.4, 9.1, valTruncated)
+                        } else if (valTruncated <= 55.4) {
+                            index = calculate_aqi_us(150, 101, 55.4, 35.5, valTruncated)
+                        } else if (valTruncated <= 125.4) {
+                            index = calculate_aqi_us(200, 151, 125.4, 55.5, valTruncated)
+                        } else if (valTruncated <= 225.4) {
+                            index = calculate_aqi_us(300, 201, 225.4, 125.5, valTruncated)
+                        } else if (valTruncated <= 325.4) {
+                            index = calculate_aqi_us(500, 301, 325.4, 225.5, valTruncated)
                         } else {
                             index = 500
                         }
@@ -249,7 +248,10 @@ let api = {
                                 PM25: parseInt(getRightValue(values.sensordatavalues, "P2"))
                             };
 
-                            const data_out = api.officialAQIus(data_in);
+                            const data_out = api.officialAQIus({
+                                PM10: data_in.PM10,
+                                PM25: parseFloat(getRightValue(values.sensordatavalues, "P2"))
+                            });
 
                             return {
                                 data: {
