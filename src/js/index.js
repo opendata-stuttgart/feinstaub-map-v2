@@ -802,7 +802,7 @@ window.onload =
                 translate.tr(lang, "Last update") +
                 " " +
                 dateFormater(lastUpdateTimestamp);
-            document.querySelector("#menuButton").innerText =
+            document.querySelector("#menuButton").innerText = "≡ " +
                 document.querySelector(".selected").innerText;
 
         }
@@ -853,7 +853,7 @@ window.onload =
                 translate.tr(lang, "Last update") +
                 " " +
                 dateFormater(lastUpdateTimestamp);
-            document.querySelector("#menuButton").innerText =
+            document.querySelector("#menuButton").innerText = "≡ " +
                 document.querySelector(".selected").innerText;
 
 
@@ -1468,7 +1468,7 @@ window.onload =
             document.getElementById("modal").style.display = "none";
             document.getElementById("mainContainer").style.display = "none";
             closeExplanation();
-            document.querySelector("#menuButton").innerText =
+            document.querySelector("#menuButton").innerText = "≡ " +
                 document.querySelector(".selected").innerText;
             document.querySelector("#results")
                 ? document.querySelector("#results").remove()
