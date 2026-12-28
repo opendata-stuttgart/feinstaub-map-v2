@@ -26,9 +26,11 @@ button {
     border: solid white;
 }
 
+/*
 #menuButton:before {
 	content: "≡ ";
 }
+*/
 
 hr {
     border: 1px solid #eaeaea;
